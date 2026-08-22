@@ -1,0 +1,31 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\MatShop.Contract\MatShop.Contract.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="FileManager\" />
+    <Folder Include="FileManager\DTO\" />
+    <Folder Include="Orders\" />
+    <Folder Include="Orders\DTO\" />
+    <Folder Include="ProductComments\" />
+    <Folder Include="ProductComments\DTO\" />
+    <Folder Include="Products\" />
+    <Folder Include="Products\DTO\" />
+    <Folder Include="Utilities\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="BCrypt.Net-Next" Version="4.2.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" Version="10.0.9" />
+    <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.19.1" />
+  </ItemGroup>
+
+</Project>
