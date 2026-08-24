@@ -40,7 +40,6 @@ public static class CategoryMapper
             MetaTag = c.MetaTag,
             MetaDescription = c.MetaDescription,
             Parent = c.ParentCategory != null ? MapTo(c.ParentCategory) : null,
-            SubCategories = c.SubCategories?.Select(s => MapTo(s)).ToList()
         };
     }
 }

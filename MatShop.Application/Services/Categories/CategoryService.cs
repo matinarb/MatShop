@@ -32,7 +32,6 @@ public class CategoryService : ICategoryService
             var category = CategoryMapper.MapTo(dto);
 
             await _categoryRepository.AddCategory(category);
-            await _categoryRepository.Save();
 
             return OperationResult<CategoryDto>.Success(CategoryMapper.MapTo(category));
         }
@@ -66,7 +65,7 @@ public class CategoryService : ICategoryService
             category = CategoryMapper.MapTo(dto, category);
 
             await _categoryRepository.EditCategory(category);
-            await _categoryRepository.Save();
+
             return OperationResult.Success();
         }
         catch (Exception ex)
@@ -84,7 +83,7 @@ public class CategoryService : ICategoryService
                 return OperationResult.NotFound();
 
             await _categoryRepository.DeleteCategory(id);
-            await _categoryRepository.Save();
+
             return OperationResult.Success();
         }
         catch (Exception ex)

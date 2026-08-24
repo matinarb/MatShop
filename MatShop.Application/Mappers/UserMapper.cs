@@ -13,7 +13,7 @@ public static class UserMapper
             PhoneNumber = user.PhoneNumber,
             Name = user.Name,
             IsVerified = user.IsVerified,
-            Orders = user.Orders?.Select(OrderMapper.MapTo).ToList()
+            Role = user.Role
         };
     }
 

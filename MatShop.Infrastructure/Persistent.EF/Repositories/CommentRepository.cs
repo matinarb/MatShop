@@ -43,52 +43,40 @@ public class CommentRepository(AppDbContext context) : ICommentRepository
         return await context.ProductComments.AnyAsync(comment => comment.Id == id);
     }
 
-    public async Task<ProductComment> Add(ProductComment comment)
+    public ProductComment Add(ProductComment comment)
     {
-        await context.ProductComments.AddAsync(comment);
+        context.ProductComments.Add(comment);
         return comment;
     }
 
-    public async Task Update(ProductComment comment)
+    public void Update(ProductComment comment)
     {
         context.ProductComments.Update(comment);
-        // return Task.CompletedTask;
     }
 
-    public async Task<bool> Delete(Guid commentId)
+    public void Delete(ProductComment comment)
     {
-        var comment = await context.ProductComments.FindAsync(commentId);
-        if (comment == null)
-            return false;
-
         context.ProductComments.Remove(comment);
-        return true;
     }
 
-    public async Task<CommentReaction> AddReaction(CommentReaction reaction)
+    public CommentReaction AddReaction(CommentReaction reaction)
     {
-        await context.CommentReactions.AddAsync(reaction);
+        context.CommentReactions.Add(reaction);
         return reaction;
     }
 
-    public Task UpdateReaction(CommentReaction reaction)
+    public void UpdateReaction(CommentReaction reaction)
     {
         context.CommentReactions.Update(reaction);
-        return Task.CompletedTask;
     }
 
-    public async Task<bool> DeleteReaction(Guid id)
+    public void DeleteReaction(CommentReaction reaction)
     {
-        var reaction = await context.CommentReactions.FindAsync(id);
-        if (reaction == null)
-            return false;
-
         context.CommentReactions.Remove(reaction);
-        return true;
     }
 
-    public Task SaveChanges()
+    public async Task SaveChanges()
     {
-        return context.SaveChangesAsync();
+        await context.SaveChangesAsync();
     }
 }

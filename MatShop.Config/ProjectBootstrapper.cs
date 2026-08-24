@@ -2,6 +2,7 @@ using MatShop.Application.Services.Categories;
 using MatShop.Application.Services.FileManager;
 using MatShop.Application.Services.Jwt;
 using MatShop.Application.Services.Orders;
+using MatShop.Application.Services.Payments;
 using MatShop.Application.Services.ProductComments;
 using MatShop.Application.Services.Products;
 using MatShop.Application.Services.Sliders;
@@ -43,6 +44,7 @@ public class ProjectBootstrapper
         services.AddTransient<IUserService, UserService>();
         services.AddTransient<IJwtService, JwtService>();
         services.AddTransient<ISliderService, SliderService>();
+        services.AddTransient<IPaymentService, PaymentService>();
 
         
     }

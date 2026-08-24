@@ -11,12 +11,12 @@ public interface ICommentRepository
     Task<CommentReaction?> GetCommentReaction(Guid uid,Guid cid);
     Task<int> GetCount(Guid pid);
     Task<bool> IsExist(Guid id);
-    Task<ProductComment> Add(ProductComment c);
-    Task Update(ProductComment c);
-    Task<bool> Delete(Guid cid);
+    ProductComment Add(ProductComment c);
+    void Update(ProductComment c);
+    void Delete(ProductComment c);
     
-    Task<CommentReaction> AddReaction(CommentReaction cr);
-    Task UpdateReaction(CommentReaction cr);
-    Task<bool> DeleteReaction(Guid id);
+    CommentReaction AddReaction(CommentReaction cr);
+    void UpdateReaction(CommentReaction cr);
+    void DeleteReaction(CommentReaction cr);
     Task SaveChanges();
 }

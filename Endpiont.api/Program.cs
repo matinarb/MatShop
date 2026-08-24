@@ -40,7 +40,9 @@ builder.Services.AddAuthorization(options =>
         policy.RequireClaim("IsVerified", "True");
     });
 });
+
 builder.Services.AddControllers();
+
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(options =>
 {

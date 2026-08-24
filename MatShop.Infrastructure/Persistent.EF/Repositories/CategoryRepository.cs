@@ -9,12 +9,13 @@ public class CategoryRepository(AppDbContext context) : ICategoryRepository
     public async Task AddCategory(Category category)
     {
         await context.Categories.AddAsync(category);
+        await context.SaveChangesAsync();
     }
 
-    public Task EditCategory(Category category)
+    public async Task EditCategory(Category category)
     {
         context.Categories.Update(category);
-        return context.SaveChangesAsync();
+        await context.SaveChangesAsync();
     }
 
     public async Task DeleteCategory(Guid id)
@@ -27,9 +28,9 @@ public class CategoryRepository(AppDbContext context) : ICategoryRepository
         await context.SaveChangesAsync();
     }
 
-    public Task<List<Category>> GetCategories()
+    public async Task<List<Category>> GetCategories()
     {
-        return context.Categories
+        return await context.Categories
             .AsNoTracking()
             .Include(category => category.ParentCategory)
             .Include(category => category.SubCategories)
@@ -37,18 +38,18 @@ public class CategoryRepository(AppDbContext context) : ICategoryRepository
             .ToListAsync();
     }
 
-    public Task<List<Category>> GetSubCategories(Guid categoryId)
+    public async Task<List<Category>> GetSubCategories(Guid categoryId)
     {
-        return context.Categories
+        return await context.Categories
             .AsNoTracking()
             .Where(category => category.ParentId == categoryId)
             .OrderBy(category => category.Title)
             .ToListAsync();
     }
 
-    public Task<Category?> GetCategoryBy(Guid id)
+    public async Task<Category?> GetCategoryBy(Guid id)
     {
-        return context.Categories
+        return await context.Categories
             .AsNoTracking()
             .Include(category => category.ParentCategory)
             .Include(category => category.SubCategories)
@@ -59,8 +60,5 @@ public class CategoryRepository(AppDbContext context) : ICategoryRepository
             .FirstOrDefaultAsync(category => category.Id == id);
     }
 
-    public Task Save()
-    {
-        return context.SaveChangesAsync();
-    }
+
 }

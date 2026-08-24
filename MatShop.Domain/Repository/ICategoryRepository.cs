@@ -12,5 +12,5 @@ public interface ICategoryRepository
     Task<List<Category>> GetCategories();
     Task<List<Category>> GetSubCategories(Guid cid);
     Task<Category?> GetCategoryBy(Guid id);
-    Task Save();
+
 }

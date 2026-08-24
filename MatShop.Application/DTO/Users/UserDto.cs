@@ -11,7 +11,6 @@ public class UserDto
     public required PhoneNumber PhoneNumber { get; set; }
     public required string Name { get; set; }
     public bool IsVerified { get; set; }
-    public List<OrderDto>? Orders { get; set; }
     public UserRole Role { get; set; }
 
 }

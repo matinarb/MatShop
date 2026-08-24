@@ -13,5 +13,4 @@ public class CategoryDto
     public string? MetaDescription { get; set; }
 
     public CategoryDto? Parent { get; set; } 
-    public List<CategoryDto>? SubCategories { get; set; }
 }

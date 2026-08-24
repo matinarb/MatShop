@@ -34,7 +34,7 @@ public class ProductCommentService : IProductCommentService
             return OperationResult<CommentDto>.Error("کامنت خالی است");
 
         var comment = ProductCommentMapper.MapTo(dto, userId);
-        await _commentRepository.Add(comment);
+        _commentRepository.Add(comment);
         await _commentRepository.SaveChanges();
 
         return OperationResult<CommentDto>.Success(ProductCommentMapper.MapTo(comment));
@@ -48,8 +48,8 @@ public class ProductCommentService : IProductCommentService
 
         if (comment.UserId != userId)
             return OperationResult.Unauthorized();
-
-        await _commentRepository.Delete(commentId);
+        
+        _commentRepository.Delete(comment);
         await _commentRepository.SaveChanges();
 
         return OperationResult.Success();
@@ -68,7 +68,7 @@ public class ProductCommentService : IProductCommentService
             return OperationResult.Error("کامنت خالی است");
 
         ProductCommentMapper.MapTo(comment, dto);
-        await _commentRepository.Update(comment);
+        _commentRepository.Update(comment);
         await _commentRepository.SaveChanges();
 
         return OperationResult.Success();
@@ -131,14 +131,14 @@ public class ProductCommentService : IProductCommentService
                 comment.DislikesCount++;
             }
 
-            await _commentRepository.AddReaction(new CommentReaction
+            _commentRepository.AddReaction(new CommentReaction
             {
                 UserId = userId,
                 CommentId = commentId,
                 Type = type
             });
 
-            await _commentRepository.Update(comment);
+            _commentRepository.Update(comment);
             await _commentRepository.SaveChanges();
             return OperationResult.Success();
         }
@@ -156,8 +156,8 @@ public class ProductCommentService : IProductCommentService
                 comment.LikesCount--;
             }
             reaction.Type = type;
-            await _commentRepository.UpdateReaction(reaction);
-            await _commentRepository.Update(comment);
+            _commentRepository.UpdateReaction(reaction);
+            _commentRepository.Update(comment);
             await _commentRepository.SaveChanges();
             return OperationResult.Success();
         }
@@ -171,8 +171,8 @@ public class ProductCommentService : IProductCommentService
                 comment.DislikesCount--;
             }
 
-        await _commentRepository.DeleteReaction(reaction.Id);
-        await _commentRepository.Update(comment);
+        _commentRepository.DeleteReaction(reaction);
+        _commentRepository.Update(comment);
         await _commentRepository.SaveChanges();
 
         return OperationResult.Success();
