@@ -6,26 +6,25 @@ namespace MatShop.Infrastructure.Persistent.EF.Repositories;
 
 public class CategoryRepository(AppDbContext context) : ICategoryRepository
 {
-    public async Task AddCategory(Category category)
+    public Category AddCategory(Category category)
     {
-        await context.Categories.AddAsync(category);
-        await context.SaveChangesAsync();
+        context.Categories.Add(category);
+        return category;
     }
 
-    public async Task EditCategory(Category category)
+    public void EditCategory(Category category)
     {
         context.Categories.Update(category);
-        await context.SaveChangesAsync();
     }
 
-    public async Task DeleteCategory(Guid id)
+    public void DeleteCategory(Category category)
     {
-        var category = await context.Categories.FindAsync(id);
-        if (category == null)
-            return;
-
         context.Categories.Remove(category);
-        await context.SaveChangesAsync();
+    }
+
+    public Task SaveChanges()
+    {
+        return context.SaveChangesAsync();
     }
 
     public async Task<List<Category>> GetCategories()

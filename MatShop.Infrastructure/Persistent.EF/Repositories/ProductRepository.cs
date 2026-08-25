@@ -44,55 +44,50 @@ public class ProductRepository(AppDbContext context) : IProductRepository
             .FirstOrDefaultAsync(specialization => specialization.Id == id);
     }
 
-    public Task Update(Product product)
+    public void Update(Product product)
     {
         context.Products.Update(product);
-        return Task.CompletedTask;
     }
 
-    public async Task Remove(Guid id)
+    public void Remove(Product product)
     {
-        var product = await context.Products.FindAsync(id);
-        if (product != null)
-            context.Products.Remove(product);
+        context.Products.Remove(product);
     }
 
-    public async Task Add(Product product)
+    public Product Add(Product product)
     {
-        await context.Products.AddAsync(product);
+        context.Products.Add(product);
+        return product;
     }
 
-    public async Task AddProductImage(ProductImage productImage)
+    public ProductImage AddProductImage(ProductImage productImage)
     {
-        await context.ProductImages.AddAsync(productImage);
+        context.ProductImages.Add(productImage);
+        return productImage;
     }
 
-    public async Task RemoveProductImage(Guid id)
+    public void RemoveProductImage(ProductImage productImage)
     {
-        var productImage = await context.ProductImages.FindAsync(id);
-        if (productImage != null)
-            context.ProductImages.Remove(productImage);
+        context.ProductImages.Remove(productImage);
     }
 
-    public async Task AddSpecial(ProductSpecialization specialization)
+    public ProductSpecialization AddSpecial(ProductSpecialization specialization)
     {
-        await context.ProductSpecializations.AddAsync(specialization);
+        context.ProductSpecializations.Add(specialization);
+        return specialization;
     }
 
-    public Task UpdateSpecial(ProductSpecialization specialization)
+    public void UpdateSpecial(ProductSpecialization specialization)
     {
         context.ProductSpecializations.Update(specialization);
-        return Task.CompletedTask;
     }
 
-    public async Task RemoveSpecial(Guid id)
+    public void RemoveSpecial(ProductSpecialization specialization)
     {
-        var specialization = await context.ProductSpecializations.FindAsync(id);
-        if (specialization != null)
-            context.ProductSpecializations.Remove(specialization);
+        context.ProductSpecializations.Remove(specialization);
     }
 
-    public Task Save()
+    public Task SaveChanges()
     {
         return context.SaveChangesAsync();
     }

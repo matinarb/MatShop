@@ -5,9 +5,10 @@ namespace MatShop.Domain.Repository;
 
 public interface ICategoryRepository
 {
-    Task AddCategory(Category c);
-    Task EditCategory(Category c);
-    Task DeleteCategory(Guid id);
+    Category AddCategory(Category c);
+    void EditCategory(Category c);
+    void DeleteCategory(Category c);
+    Task SaveChanges();
 
     Task<List<Category>> GetCategories();
     Task<List<Category>> GetSubCategories(Guid cid);

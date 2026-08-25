@@ -58,8 +58,8 @@ public class UserService : IUserService
 
         user.Role = UserRole.Client;
 
-        var result = await _userRepository.Add(user);
-        await _userRepository.SaveChange();
+        var result = _userRepository.Add(user);
+        await _userRepository.SaveChanges();
 
         var response = await GenerateAuthResponse(result);
 
@@ -105,8 +105,8 @@ public class UserService : IUserService
 
         user.RefreshToken = null;
         user.RefreshTokenExpiry = null;
-        await _userRepository.Update(user);
-        await _userRepository.SaveChange();
+        _userRepository.Update(user);
+        await _userRepository.SaveChanges();
         return OperationResult.Success();
     }
 
@@ -120,8 +120,8 @@ public class UserService : IUserService
         user.VerifyCode = GenerateVerifyCode();
         user.VerifyCodeExpiresAt = DateTime.UtcNow.AddMinutes(5);
 
-        await _userRepository.Update(user);
-        await _userRepository.SaveChange();
+        _userRepository.Update(user);
+        await _userRepository.SaveChanges();
 
         // await _smsService.SendSms(user.PhoneNumber.Phone, user.VerifyCode);
 
@@ -143,8 +143,8 @@ public class UserService : IUserService
         user.VerifyCode = null;
         user.VerifyCodeExpiresAt = null;
 
-        await _userRepository.Update(user);
-        await _userRepository.SaveChange();
+        _userRepository.Update(user);
+        await _userRepository.SaveChanges();
 
         return OperationResult.Success();
     }
@@ -161,8 +161,8 @@ public class UserService : IUserService
         user.VerifyCode = GenerateVerifyCode();
         user.VerifyCodeExpiresAt = DateTime.UtcNow.AddMinutes(5);
 
-        await _userRepository.Update(user);
-        await _userRepository.SaveChange();
+        _userRepository.Update(user);
+        await _userRepository.SaveChanges();
 
         // ارسال پیامک (فرض می‌کنیم یک سرویس ارسال پیامک وجود دارد)
         // await _smsService.SendSms(user.PhoneNumber.Phone, user.VerifyCode);
@@ -185,8 +185,8 @@ public class UserService : IUserService
         user.VerifyCode = null;
         user.VerifyCodeExpiresAt = null;
 
-        await _userRepository.Update(user);
-        await _userRepository.SaveChange();
+        _userRepository.Update(user);
+        await _userRepository.SaveChanges();
 
         return OperationResult.Success();
     }
@@ -216,8 +216,8 @@ public class UserService : IUserService
             return OperationResult<AddressDto>.NotFound();
 
         var address = UserMapper.MapTo(dto, userId);
-        await _userRepository.AddAddress(address);
-        await _userRepository.SaveChange();
+        _userRepository.AddAddress(address);
+        await _userRepository.SaveChanges();
 
         return OperationResult<AddressDto>.Success(UserMapper.MapTo(address));
     }
@@ -232,8 +232,8 @@ public class UserService : IUserService
             return OperationResult.Error();
 
         UserMapper.MapTo(address, dto);
-        await _userRepository.UpdateAddress(address);
-        await _userRepository.SaveChange();
+        _userRepository.UpdateAddress(address);
+        await _userRepository.SaveChanges();
 
         return OperationResult.Success();
     }
@@ -247,8 +247,8 @@ public class UserService : IUserService
         if (address.UserId != userId)
             return OperationResult.Error();
 
-        await _userRepository.DeleteAddress(address);
-        await _userRepository.SaveChange();
+        _userRepository.DeleteAddress(address);
+        await _userRepository.SaveChanges();
 
         return OperationResult.Success();
     }
@@ -267,8 +267,8 @@ public class UserService : IUserService
 
         user.RefreshToken = refreshToken.HashRefreshToken();
         user.RefreshTokenExpiry = DateTime.UtcNow.AddDays(7);
-        await _userRepository.Update(user);
-        await _userRepository.SaveChange();
+        _userRepository.Update(user);
+        await _userRepository.SaveChanges();
 
         return new AuthResponseDto
         {

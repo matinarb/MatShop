@@ -13,14 +13,14 @@ public interface IOrderRepository
     Task<int> GetOrdersCount(Guid? uid, OrderStatusType type);
     
     // Order
-    Task Update(Order o);
-    Task Remove(Guid id);
-    Task<Order> Add(Order o);
+    void Update(Order o);
+    void Remove(Order o);
+    Order Add(Order o);
     
     // Order Item
-    Task AddOrderItem(OrderItem oi);
-    Task UpdateOrderItem(OrderItem oi);
-    Task RemoveOrderItem(Guid id);
+    void AddOrderItem(OrderItem oi);
+    void UpdateOrderItem(OrderItem oi);
+    void RemoveOrderItem(OrderItem oi);
     
-    Task Save();
+    Task SaveChanges();
 }

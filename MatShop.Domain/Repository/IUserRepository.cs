@@ -17,11 +17,11 @@ public interface IUserRepository
     Task<Address?> GetAddressById(Guid id);
 
     // Actions
-    Task<User> Add(User user);
-    Task<User> Update(User user);
-    Task<bool> Delete(User user);
-    Task<Address> AddAddress(Address address);
-    Task<Address> UpdateAddress(Address address);
-    Task<bool> DeleteAddress(Address address);
-    Task SaveChange();
+    User Add(User user);
+    void Update(User user);
+    void Delete(User user);
+    Address AddAddress(Address address);
+    void UpdateAddress(Address address);
+    void DeleteAddress(Address address);
+    Task SaveChanges();
 }

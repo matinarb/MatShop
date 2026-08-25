@@ -85,8 +85,8 @@ public class PaymentService : IPaymentService
             Status = PaymentStatus.Pending
         };
 
-        payment = await _paymentRepository.Add(payment);
-        await _paymentRepository.Save();
+        payment = _paymentRepository.Add(payment);
+        await _paymentRepository.SaveChanges();
 
         try
         {
@@ -104,8 +104,8 @@ public class PaymentService : IPaymentService
             if (string.IsNullOrWhiteSpace(authority))
             {
                 payment.Status = PaymentStatus.Failed;
-                await _paymentRepository.Update(payment);
-                await _paymentRepository.Save();
+                _paymentRepository.Update(payment);
+                await _paymentRepository.SaveChanges();
 
                 return OperationResult<string>.Error(
                     "Authority از زرین‌پال دریافت نشد.");
@@ -114,8 +114,8 @@ public class PaymentService : IPaymentService
             payment.Authority = authority;
             payment.Status = PaymentStatus.Redirected;
 
-            await _paymentRepository.Update(payment);
-            await _paymentRepository.Save();
+            _paymentRepository.Update(payment);
+            await _paymentRepository.SaveChanges();
 
             return OperationResult<string>.Success(authority);
         }
@@ -123,8 +123,8 @@ public class PaymentService : IPaymentService
         {
             payment.Status = PaymentStatus.Failed;
 
-            await _paymentRepository.Update(payment);
-            await _paymentRepository.Save();
+            _paymentRepository.Update(payment);
+            await _paymentRepository.SaveChanges();
 
             return OperationResult<string>.Error(ex.Message);
         }
@@ -158,8 +158,8 @@ public class PaymentService : IPaymentService
         {
             payment.Status = PaymentStatus.Failed;
 
-            await _paymentRepository.Update(payment);
-            await _paymentRepository.Save();
+            _paymentRepository.Update(payment);
+            await _paymentRepository.SaveChanges();
 
             return OperationResult.BadRequest(
                 "پرداخت توسط کاربر لغو شد یا ناموفق بود.");
@@ -206,8 +206,8 @@ public class PaymentService : IPaymentService
         {
             payment.Status = PaymentStatus.Failed;
 
-            await _paymentRepository.Update(payment);
-            await _paymentRepository.Save();
+            _paymentRepository.Update(payment);
+            await _paymentRepository.SaveChanges();
 
             return OperationResult.BadRequest(
                 message ?? "پرداخت تأیید نشد.");
@@ -223,11 +223,11 @@ public class PaymentService : IPaymentService
         order.FinalizedAt = now;
         order.Authority = authority;
 
-        await _paymentRepository.Update(payment);
-        await _orderRepository.Update(order);
+        _paymentRepository.Update(payment);
+        _orderRepository.Update(order);
 
-        await _paymentRepository.Save();
-        await _orderRepository.Save();
+        await _paymentRepository.SaveChanges();
+        await _orderRepository.SaveChanges();
 
         return OperationResult.Success(
             $"پرداخت موفق بود. RefId: {refId}");

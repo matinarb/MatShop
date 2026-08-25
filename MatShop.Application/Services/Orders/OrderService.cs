@@ -33,13 +33,13 @@ public class OrderService : IOrderService
         // order doesnt exist Condition
         if (order == null)
         {
-            order = await _orderRepository.Add(new Order()
+            order = _orderRepository.Add(new Order()
             {
                 UserId = uid
             });
-            await _orderRepository.AddOrderItem(OrderMapper.MapTo(dto, order.Id, price));
+            _orderRepository.AddOrderItem(OrderMapper.MapTo(dto, order.Id, price));
 
-            await _orderRepository.Save();
+            await _orderRepository.SaveChanges();
             return OperationResult.Success();
         }
 
@@ -50,15 +50,15 @@ public class OrderService : IOrderService
             {
                 item.Quantity = dto.Quantity;
                 item.Price = price;
-                await _orderRepository.UpdateOrderItem(item);
-                await _orderRepository.Save();
+                _orderRepository.UpdateOrderItem(item);
+                await _orderRepository.SaveChanges();
                 return OperationResult.Success();
             }
         }
 
         // Add order item Condition
-        await _orderRepository.AddOrderItem(OrderMapper.MapTo(dto, order.Id, price));
-        await _orderRepository.Save();
+        _orderRepository.AddOrderItem(OrderMapper.MapTo(dto, order.Id, price));
+        await _orderRepository.SaveChanges();
         return OperationResult.Success();
     }
 
@@ -72,8 +72,8 @@ public class OrderService : IOrderService
         if (orderItem == null)
             return OperationResult.NotFound("آیتم یافت نشد");
 
-        await _orderRepository.RemoveOrderItem(orderItem.Id);
-        await _orderRepository.Save();
+        _orderRepository.RemoveOrderItem(orderItem);
+        await _orderRepository.SaveChanges();
         return OperationResult.Success();
     }
 
@@ -100,7 +100,7 @@ public class OrderService : IOrderService
         {
             var product = await _productRepository.GetProductById(item.ProductId);
             product!.Quantity -= item.Quantity;  // کسر موجودی
-            await _productRepository.Update(product);
+            _productRepository.Update(product);
         }
 
         order.OrderAddressId = dto.AddressId;
@@ -109,8 +109,8 @@ public class OrderService : IOrderService
         order.TotalPrice = Money.FromRial(order.OrderItems.Sum(i => i.Price.RialValue));
 
 
-        await _orderRepository.Update(order);
-        await _orderRepository.Save();
+        _orderRepository.Update(order);
+        await _orderRepository.SaveChanges();
 
         return OperationResult.Success();
     }
@@ -125,8 +125,8 @@ public class OrderService : IOrderService
             return OperationResult.Error("سفارش انجام شده است");
 
         order.Status = OrderStatusType.Cancelled;
-        await _orderRepository.Update(order);
-        await _orderRepository.Save();
+        _orderRepository.Update(order);
+        await _orderRepository.SaveChanges();
 
         return OperationResult.Success();
     }

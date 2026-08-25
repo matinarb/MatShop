@@ -52,26 +52,23 @@ public class PaymentRepository : IPaymentRepository
         return await query.CountAsync();
     }
 
-    public async Task<Payment> Add(Payment p)
+    public Payment Add(Payment p)
     {
-        var entry = await _payments.AddAsync(p);
-        return entry.Entity;
+        _payments.Add(p);
+        return p;
     }
 
-    public Task Update(Payment p)
+    public void Update(Payment p)
     {
         _payments.Update(p);
-        return Task.CompletedTask;
     }
 
-    public async Task Remove(Guid id)
+    public void Remove(Payment payment)
     {
-        var payment = await _payments.FindAsync(id);
-        if (payment is not null)
-            _payments.Remove(payment);
+        _payments.Remove(payment);
     }
 
-    public async Task Save()
+    public async Task SaveChanges()
     {
         await _db.SaveChangesAsync();
     }

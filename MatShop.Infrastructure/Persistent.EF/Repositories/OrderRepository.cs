@@ -51,44 +51,38 @@ public class OrderRepository(AppDbContext context) : IOrderRepository
         return ApplyFilter(userId, type).CountAsync();
     }
 
-    public Task Update(Order order)
+    public void Update(Order order)
     {
         context.Orders.Update(order);
-        return Task.CompletedTask;
     }
 
-    public async Task Remove(Guid id)
+    public void Remove(Order order)
     {
-        var order = await context.Orders.FindAsync(id);
-        if (order != null)
-            context.Orders.Remove(order);
+        context.Orders.Remove(order);
     }
 
-    public async Task<Order> Add(Order order)
+    public Order Add(Order order)
     {
-        await context.Orders.AddAsync(order);
+        context.Orders.Add(order);
         return order;
     }
 
-    public async Task AddOrderItem(OrderItem orderItem)
+    public void AddOrderItem(OrderItem orderItem)
     {
-        await context.OrderItems.AddAsync(orderItem);
+        context.OrderItems.Add(orderItem);
     }
 
-    public Task UpdateOrderItem(OrderItem orderItem)
+    public void UpdateOrderItem(OrderItem orderItem)
     {
         context.OrderItems.Update(orderItem);
-        return Task.CompletedTask;
     }
 
-    public async Task RemoveOrderItem(Guid id)
+    public void RemoveOrderItem(OrderItem orderItem)
     {
-        var orderItem = await context.OrderItems.FindAsync(id);
-        if (orderItem != null)
-            context.OrderItems.Remove(orderItem);
+        context.OrderItems.Remove(orderItem);
     }
 
-    public Task Save()
+    public Task SaveChanges()
     {
         return context.SaveChangesAsync();
     }

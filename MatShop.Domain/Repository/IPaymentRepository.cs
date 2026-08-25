@@ -12,10 +12,10 @@ public interface IPaymentRepository
     Task<int> GetPaymentsCount(Guid? uid, Guid? oid, PaymentStatus? type);
 
     // Order
-    Task Update(Payment p);
-    Task Remove(Guid id);
-    Task<Payment> Add(Payment p);
+    void Update(Payment p);
+    void Remove(Payment p);
+    Payment Add(Payment p);
 
 
-    Task Save();
+    Task SaveChanges();
 }

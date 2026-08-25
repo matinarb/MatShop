@@ -58,43 +58,39 @@ public class UserRepository(AppDbContext context) : IUserRepository
             .FirstOrDefaultAsync(address => address.Id == id);
     }
 
-    public async Task<User> Add(User user)
+    public User Add(User user)
     {
-        await context.Users.AddAsync(user);
+        context.Users.Add(user);
         return user;
     }
 
-    public Task<User> Update(User user)
+    public void Update(User user)
     {
         context.Users.Update(user);
-        return Task.FromResult(user);
     }
 
-    public Task<bool> Delete(User user)
+    public void Delete(User user)
     {
         context.Users.Remove(user);
-        return Task.FromResult(true);
     }
 
-    public async Task<Address> AddAddress(Address address)
+    public Address AddAddress(Address address)
     {
-        await context.Addresses.AddAsync(address);
+        context.Addresses.Add(address);
         return address;
     }
 
-    public Task<Address> UpdateAddress(Address address)
+    public void UpdateAddress(Address address)
     {
         context.Addresses.Update(address);
-        return Task.FromResult(address);
     }
 
-    public Task<bool> DeleteAddress(Address address)
+    public void DeleteAddress(Address address)
     {
         context.Addresses.Remove(address);
-        return Task.FromResult(true);
     }
 
-    public Task SaveChange()
+    public Task SaveChanges()
     {
         return context.SaveChangesAsync();
     }

@@ -21,8 +21,8 @@ public class SliderService : ISliderService
 
 
         var slider = SliderMapper.MapTo(dto);
-        await _sliderRepository.Add(slider);
-        await _sliderRepository.Save();
+        _sliderRepository.Add(slider);
+        await _sliderRepository.SaveChanges();
         return OperationResult<SliderDto>.Success(SliderMapper.MapTo(slider));
     }
 
@@ -31,8 +31,12 @@ public class SliderService : ISliderService
         if (!await _sliderRepository.IsExist(sliderId))
             return OperationResult.NotFound();
 
-        await _sliderRepository.Delete(sliderId);
-        await _sliderRepository.Save();
+        var slider = await _sliderRepository.GetById(sliderId);
+        if (slider == null)
+            return OperationResult.NotFound();
+
+        _sliderRepository.Delete(slider);
+        await _sliderRepository.SaveChanges();
         return OperationResult.Success();
     }
 
@@ -43,7 +47,9 @@ public class SliderService : ISliderService
             return OperationResult<SliderDto>.NotFound();
 
 
-        slider = await _sliderRepository.Update(SliderMapper.MapTo(slider, dto));
+        slider = SliderMapper.MapTo(slider, dto);
+        _sliderRepository.Update(slider);
+        await _sliderRepository.SaveChanges();
         return OperationResult<SliderDto>.Success(SliderMapper.MapTo(slider));
     }
 

@@ -54,3 +54,4 @@ TestResult.xml
 nunit-*.xml
 Endpiont.api/appsettings.json
 Endpiont.api/appsettings.Development.json
+swagger-audit.json

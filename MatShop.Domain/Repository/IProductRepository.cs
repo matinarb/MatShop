@@ -11,14 +11,14 @@ public interface IProductRepository
     Task<ProductSpecialization?> GetSpecialById(Guid id);
     Task<ProductImage?> GetProductImageById(Guid id);
     
-    Task Update(Product p);
-    Task Remove(Guid id);
-    Task Add(Product p);
-    Task AddProductImage(ProductImage pi);
-    Task RemoveProductImage(Guid id);
-    Task AddSpecial(ProductSpecialization pi);
-    Task UpdateSpecial(ProductSpecialization pi);
-    Task RemoveSpecial(Guid id);
-    Task Save();
+    void Update(Product p);
+    void Remove(Product p);
+    Product Add(Product p);
+    ProductImage AddProductImage(ProductImage pi);
+    void RemoveProductImage(ProductImage pi);
+    ProductSpecialization AddSpecial(ProductSpecialization pi);
+    void UpdateSpecial(ProductSpecialization pi);
+    void RemoveSpecial(ProductSpecialization pi);
+    Task SaveChanges();
     Task<bool> IsProductExist(Guid id);
 }

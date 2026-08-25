@@ -33,26 +33,23 @@ public class SliderRepository(AppDbContext context) : ISliderRepository
         return context.Sliders.AnyAsync(slider => slider.Id == id);
     }
 
-    public async Task<Slider> Add(Slider slider)
+    public Slider Add(Slider slider)
     {
-        await context.Sliders.AddAsync(slider);
+        context.Sliders.Add(slider);
         return slider;
     }
 
-    public Task<Slider> Update(Slider slider)
+    public void Update(Slider slider)
     {
         context.Sliders.Update(slider);
-        return Task.FromResult(slider);
     }
 
-    public async Task Delete(Guid id)
+    public void Delete(Slider slider)
     {
-        var slider = await context.Sliders.FindAsync(id);
-        if (slider != null)
-            context.Sliders.Remove(slider);
+        context.Sliders.Remove(slider);
     }
 
-    public Task Save()
+    public Task SaveChanges()
     {
         return context.SaveChangesAsync();
     }

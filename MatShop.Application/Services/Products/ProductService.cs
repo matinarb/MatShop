@@ -53,8 +53,8 @@ public class ProductService : IProductService
             return OperationResult<ProductDto>.Error("عنوان محصول الزامی است");
 
         var product = ProductMapper.MapTo(dto);
-        await _productRepository.Add(product);
-        await _productRepository.Save();
+        _productRepository.Add(product);
+        await _productRepository.SaveChanges();
 
         return OperationResult<ProductDto>.Success(ProductMapper.MapTo(product));
     }
@@ -66,8 +66,8 @@ public class ProductService : IProductService
             return OperationResult.NotFound("محصول یافت نشد");
 
         ProductMapper.MapTo(product, dto);
-        await _productRepository.Update(product);
-        await _productRepository.Save();
+        _productRepository.Update(product);
+        await _productRepository.SaveChanges();
 
         return OperationResult.Success();
     }
@@ -78,8 +78,8 @@ public class ProductService : IProductService
         if (product == null)
             return OperationResult.NotFound("محصول یافت نشد");
 
-        await _productRepository.Remove(productId);
-        await _productRepository.Save();
+        _productRepository.Remove(product);
+        await _productRepository.SaveChanges();
 
         return OperationResult.Success();
     }
@@ -91,8 +91,8 @@ public class ProductService : IProductService
             return OperationResult.NotFound("محصول یافت نشد");
 
         var image = ProductMapper.MapTo(dto);
-        await _productRepository.AddProductImage(image);
-        await _productRepository.Save();
+        _productRepository.AddProductImage(image);
+        await _productRepository.SaveChanges();
 
         return OperationResult.Success();
     }
@@ -104,8 +104,8 @@ public class ProductService : IProductService
             return OperationResult.NotFound("تصویر یافت نشد");
 
         await _fileManager.DeleteFile(image.ImageName,Directories.ProductImg);
-        await _productRepository.RemoveProductImage(imageId);
-        await _productRepository.Save();
+        _productRepository.RemoveProductImage(image);
+        await _productRepository.SaveChanges();
 
         return OperationResult.Success();
     }
@@ -117,8 +117,8 @@ public class ProductService : IProductService
             return OperationResult.NotFound("محصول یافت نشد");
 
         var special = ProductMapper.MapTo(dto);
-        await _productRepository.AddSpecial(special);
-        await _productRepository.Save();
+        _productRepository.AddSpecial(special);
+        await _productRepository.SaveChanges();
 
         return OperationResult.Success();
     }
@@ -130,8 +130,8 @@ public class ProductService : IProductService
             return OperationResult.NotFound("تخفیف ویژه یافت نشد");
 
         var updatedSpecial = ProductMapper.MapTo(special, dto);
-        await _productRepository.UpdateSpecial(updatedSpecial);
-        await _productRepository.Save();
+        _productRepository.UpdateSpecial(updatedSpecial);
+        await _productRepository.SaveChanges();
 
         return OperationResult.Success();
     }
@@ -142,8 +142,8 @@ public class ProductService : IProductService
         if (special == null)
             return OperationResult.NotFound("تخفیف ویژه یافت نشد");
 
-        await _productRepository.RemoveSpecial(specialId);
-        await _productRepository.Save();
+        _productRepository.RemoveSpecial(special);
+        await _productRepository.SaveChanges();
 
         return OperationResult.Success();
     }
