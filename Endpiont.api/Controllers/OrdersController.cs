@@ -38,7 +38,7 @@ public class OrdersController : BaseController
     }
 
     [Authorize(Roles = "Admin")]
-    [HttpGet("admin")]
+    [HttpGet("/api/admin/Orders")]
     public async Task<ActionResult<OperationResult<BasePagination<OrderDto>>>> GetOrdersByFilterAdmin(
         [FromQuery] OrderStatusType statusType,
         [FromQuery] Guid? uid = null,

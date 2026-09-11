@@ -32,7 +32,6 @@ public class CategoryRepository(AppDbContext context) : ICategoryRepository
         return await context.Categories
             .AsNoTracking()
             .Include(category => category.ParentCategory)
-            .Include(category => category.SubCategories)
             .OrderBy(category => category.Title)
             .ToListAsync();
     }
@@ -51,11 +50,6 @@ public class CategoryRepository(AppDbContext context) : ICategoryRepository
         return await context.Categories
             .AsNoTracking()
             .Include(category => category.ParentCategory)
-            .Include(category => category.SubCategories)
-            .Include(category => category.Products)
-                .ThenInclude(product => product.ProductImages)
-            .Include(category => category.Products)
-                .ThenInclude(product => product.Specials)
             .FirstOrDefaultAsync(category => category.Id == id);
     }
 

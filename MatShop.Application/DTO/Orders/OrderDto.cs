@@ -8,7 +8,7 @@ namespace MatShop.Application.DTO.Orders;
 public class OrderDto
 {
     public Guid Id { get; set; }
-    public DateTime FinalizedAt { get; set; }
+    public DateTime? FinalizedAt { get; set; }
     public OrderStatusType Status { get; set; } = OrderStatusType.Pending;
     public UserDto? User { get; set; }
     public ShippingMethodDto? ShippingMethod { get; set; }

@@ -75,16 +75,16 @@ namespace MatShop.Infrastructure.Migrations
                     b.Property<DateTime>("CreationDate")
                         .HasColumnType("datetime2");
 
-                    b.Property<Guid>("DiscountId")
+                    b.Property<Guid?>("DiscountId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<DateTime>("FinalizedAt")
+                    b.Property<DateTime?>("FinalizedAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<Guid>("OrderAddressId")
+                    b.Property<Guid?>("OrderAddressId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<int>("ShippingMethodId")
+                    b.Property<int?>("ShippingMethodId")
                         .HasColumnType("int");
 
                     b.Property<int>("Status")
@@ -500,20 +500,17 @@ namespace MatShop.Infrastructure.Migrations
                     b.HasOne("MatShop.Domain.OrderAgg.OrderDiscount", null)
                         .WithMany()
                         .HasForeignKey("DiscountId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.HasOne("MatShop.Domain.UserAgg.Address", "OrderAddress")
                         .WithMany()
                         .HasForeignKey("OrderAddressId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.HasOne("MatShop.Domain.OrderAgg.ShippingMethod", "ShippingMethod")
                         .WithMany()
                         .HasForeignKey("ShippingMethodId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.HasOne("MatShop.Domain.UserAgg.User", "User")
                         .WithMany("Orders")
@@ -549,7 +546,7 @@ namespace MatShop.Infrastructure.Migrations
 
             modelBuilder.Entity("MatShop.Domain.OrderAgg.OrderItem", b =>
                 {
-                    b.HasOne("MatShop.Domain.OrderAgg.Order", "Order")
+                    b.HasOne("MatShop.Domain.OrderAgg.Order", null)
                         .WithMany("OrderItems")
                         .HasForeignKey("OrderId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -577,8 +574,6 @@ namespace MatShop.Infrastructure.Migrations
                             b1.WithOwner()
                                 .HasForeignKey("OrderItemId");
                         });
-
-                    b.Navigation("Order");
 
                     b.Navigation("Price")
                         .IsRequired();

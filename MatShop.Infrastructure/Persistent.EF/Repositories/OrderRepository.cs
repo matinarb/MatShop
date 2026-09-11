@@ -18,7 +18,6 @@ public class OrderRepository(AppDbContext context) : IOrderRepository
             .Include(order => order.ShippingMethod)
             .Include(order => order.OrderAddress)
             .Include(order => order.OrderItems)
-                .ThenInclude(item => item.Product)
             .OrderByDescending(order => order.CreationDate)
             .Skip(skip)
             .Take(take)
@@ -105,7 +104,6 @@ public class OrderRepository(AppDbContext context) : IOrderRepository
             .Include(order => order.User)
             .Include(order => order.ShippingMethod)
             .Include(order => order.OrderAddress)
-            .Include(order => order.OrderItems)
-                .ThenInclude(item => item.Product);
+            .Include(order => order.OrderItems);
     }
 }

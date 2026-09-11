@@ -40,5 +40,7 @@ public class OrderConfiguration : IEntityTypeConfiguration<Order>
             .WithMany()
             .HasForeignKey(order => order.DiscountId)
             .OnDelete(DeleteBehavior.Restrict);
+
+
     }
 }

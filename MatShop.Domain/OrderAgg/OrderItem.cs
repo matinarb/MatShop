@@ -9,8 +9,6 @@ namespace MatShop.Domain.OrderAgg;
 
 public class OrderItem : BaseEntity
 {
-
-    public Order? Order { get; set; }
     public Product? Product { get; set; }
     public required Money Price { get; set; }
     public int Quantity { get; set; }

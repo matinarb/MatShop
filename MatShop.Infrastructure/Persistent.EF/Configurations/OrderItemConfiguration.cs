@@ -22,7 +22,7 @@ public class OrderItemConfiguration : IEntityTypeConfiguration<OrderItem>
                 .IsRequired();
         });
 
-        builder.HasOne(item => item.Order)
+        builder.HasOne<Order>()
             .WithMany(order => order.OrderItems)
             .HasForeignKey(item => item.OrderId)
             .OnDelete(DeleteBehavior.Cascade);

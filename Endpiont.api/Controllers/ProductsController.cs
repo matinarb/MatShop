@@ -87,10 +87,9 @@ public class ProductsController : BaseController
         return ToActionResult(result);
     }
 
-    [HttpPost("{id:guid}/image")]
+    [HttpPost("image")]
     [Authorize(Roles = "Admin")]
     public async Task<ActionResult<OperationResult>> AddImage(
-        [FromRoute] Guid id,
         [FromForm] AddProductImageRequest r)
     {
         if (r.File is null || r.File.Length == 0)
@@ -117,7 +116,7 @@ public class ProductsController : BaseController
             new AddProductImageDto
             {
                 ImageName = imageName,
-                ProductId = id
+                ProductId = r.ProductId
             });
 
         return ToActionResult(result);
